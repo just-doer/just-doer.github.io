@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Market Influence Lab</title>
+  <rect width="64" height="64" fill="#f4f1e9"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#0d4e50" stroke-width="3"/>
+  <text x="32" y="38" fill="#0d4e50" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">MIL</text>
+</svg>
