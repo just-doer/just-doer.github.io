@@ -15,6 +15,9 @@ These instructions apply to the entire repository.
 - Keep verified core research content as semantic fallback HTML in `index.html` so it remains readable when JavaScript is disabled. When relevant data changes, update both the data file and its HTML fallback.
 - Do not arbitrarily rename or reinterpret the research architecture (`Attraction`, `Influence`, `Behavior`, `Diffusion`) or the three research domains.
 - Treat the three domains as equal areas. On desktop, keep `Maritime & Port Markets` in the center without visual emphasis that implies priority.
+- The user-approved domains, in order, are `Creator Economy & AI`, `Maritime & Port Markets`, and `Place & Destination Markets`.
+- Keep the landing view focused on lab identity, both specializations, all four research interests, and all three domains.
+- Publications (including selected publications), projects, and teaching are currently hidden via `sectionVisibility` in `site-data.js`. Preserve their records and rendering functions for reactivation; hide their navigation links whenever the sections are hidden.
 - Never invent personal information, affiliations, degrees, publications, grants, awards, projects, courses, collaborators, or students. Use explicit placeholders until information is verified.
 - Do not add a visible People section while there are no current students. The reserved `people` array may remain empty for future use.
 - Do not add a server-backed contact form. Render a `mailto:` link only after a valid email address is supplied.
@@ -23,6 +26,7 @@ These instructions apply to the entire repository.
 ## Design and accessibility
 
 - Preserve the academic, editorial, minimal, modern, confident, and understated visual direction.
+- The September 2026 redesign uses a dark navy/teal landing view, a light research section, and clear sans-serif type. Color presets (`ocean`, `indigo`, `graphite`) are selected through `appearance.palette` in `site-data.js`.
 - Avoid gradients, neon colors, excessive shadows, rounded SaaS cards, decorative counters, stock photography, AI-brain/circuit imagery, and unnecessary animation.
 - Preserve visible keyboard focus, semantic landmarks, heading order, skip navigation, adequate color contrast, and reduced-motion support.
 - Keep navigation and core research content usable without JavaScript.

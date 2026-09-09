@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Market Influence Lab studies how strategic communication creates attraction, builds influence, shapes behavior, and drives diffusion across markets.">
-    <meta name="theme-color" content="#f4f1e9">
+    <meta name="description" content="Market Influence Lab studies how strategic communication creates attraction, builds influence, shapes behavior, and drives diffusion across markets." data-site-meta="page.description">
+    <meta name="theme-color" content="#101c25">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Market Influence Lab">
-    <meta property="og:description" content="We study how strategic communication creates attraction, builds influence, shapes behavior, and drives diffusion across markets.">
-    <meta property="og:image" content="assets/images/og-card.png">
+    <meta property="og:title" content="Market Influence Lab" data-site-meta="page.socialTitle">
+    <meta property="og:description" content="We study how strategic communication creates attraction, builds influence, shapes behavior, and drives diffusion across markets." data-site-meta="page.socialDescription">
+    <meta property="og:image" content="assets/images/og-card.png" data-site-meta="page.socialImage">
     <meta property="og:image:width" content="1672">
     <meta property="og:image:height" content="941">
-    <meta property="og:image:alt" content="Market Influence Lab — Marketing Strategy and Strategic Communication">
+    <meta property="og:image:alt" content="Market Influence Lab — Marketing Strategy and Strategic Communication" data-site-meta="page.socialImageAlt">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Market Influence Lab">
-    <meta name="twitter:description" content="Marketing Strategy · Strategic Communication">
-    <meta name="twitter:image" content="assets/images/og-card.png">
-    <title>Market Influence Lab | Marketing Strategy &amp; Strategic Communication</title>
+    <meta name="twitter:title" content="Market Influence Lab" data-site-meta="page.twitterTitle">
+    <meta name="twitter:description" content="Marketing Strategy · Strategic Communication" data-site-meta="page.twitterDescription">
+    <meta name="twitter:image" content="assets/images/og-card.png" data-site-meta="page.socialImage">
+    <title data-site-field="page.title">Market Influence Lab | Marketing Strategy &amp; Strategic Communication</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/site-data.js" defer></script>
@@ -24,25 +24,28 @@
     <script src="assets/js/main.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-site-field="accessibility.skipToMain">Skip to main content</a>
 
     <header class="site-header">
       <div class="header-inner">
         <a class="wordmark" href="#home" aria-label="Market Influence Lab, home">
-          <span aria-hidden="true">MIL</span>
-          <span class="wordmark-name" data-site-field="labName">MARKET INFLUENCE LAB</span>
+          <span aria-hidden="true" data-site-field="brand.shortName">MIL</span>
+          <span class="wordmark-name" data-site-field="labName">Market Influence Lab</span>
         </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <ul>
+        <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary navigation" data-site-aria-label="accessibility.primaryNavigation">
+          <ul data-navigation>
             <li><a href="#home">Home</a></li>
             <li><a href="#research">Research</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#projects">Projects</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#teaching">Teaching</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
+        <button class="motion-toggle" type="button" data-motion-toggle hidden>
+          <span class="motion-symbol" aria-hidden="true">Ⅱ</span>
+          <span data-motion-label></span>
+        </button>
+        </div>
       </div>
     </header>
 
@@ -50,50 +53,65 @@
       <section class="hero section-anchor" id="home" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-identity">
-            <p class="section-kicker">Research programme</p>
-            <h1 id="hero-title" data-site-field="labName">MARKET INFLUENCE LAB</h1>
-            <p class="specialization" data-site-field="specializationText">Marketing Strategy · Strategic Communication</p>
+            <p class="section-kicker" data-site-field="sections.hero.kicker">Marketing &amp; communication research</p>
+            <h1 id="hero-title" data-site-field="labName">Market Influence Lab</h1>
+            <div class="specialization" data-specializations>
+              <p>Marketing Strategy</p>
+              <p>Strategic Communication</p>
+            </div>
+            <p class="hero-copy" data-site-field="mainCopy">We study how strategic communication creates attraction, builds influence, shapes behavior, and drives diffusion across markets.</p>
+            <div class="hero-actions">
+              <a class="button-link" href="#research"><span data-site-field="sections.hero.researchLinkLabel">Explore our research</span> <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#about"><span data-site-field="sections.hero.aboutLinkLabel">Meet the researcher</span> <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
 
-          <div class="hero-thesis">
-            <p class="architecture" data-site-field="architectureText">Attraction · Influence · Behavior · Diffusion</p>
-            <p class="hero-copy" data-site-field="mainCopy">We study how strategic communication creates attraction, builds influence, shapes behavior, and drives diffusion across markets.</p>
-            <a class="text-link" href="#research">Explore the research programme <span aria-hidden="true">↓</span></a>
+          <div class="hero-interests" aria-labelledby="interests-title">
+            <div class="interests-heading">
+              <h2 class="section-kicker" id="interests-title" data-site-field="sections.hero.interestsLabel">Research interests</h2>
+              <div class="lab-cat" data-lab-cat aria-hidden="true" hidden></div>
+            </div>
+            <ol class="interest-flow" data-hero-interests>
+              <li><span class="interest-name">Attraction</span><span class="interest-question">What draws attention?</span></li>
+              <li><span class="interest-name">Influence</span><span class="interest-question">What shapes perception?</span></li>
+              <li><span class="interest-name">Behavior</span><span class="interest-question">What moves people to act?</span></li>
+              <li><span class="interest-name">Diffusion</span><span class="interest-question">How do responses spread?</span></li>
+            </ol>
           </div>
         </div>
 
         <div class="domain-intro">
-          <p class="section-kicker">Three equal fields of inquiry</p>
-          <p>Distinct market settings. One coherent research architecture.</p>
+          <p class="section-kicker" data-site-field="sections.hero.domainsKicker">Research domains</p>
+          <p data-site-field="sections.hero.domainsIntroduction">Three contexts. A shared research lens.</p>
         </div>
 
         <div class="domain-grid" data-domain-cards>
           <article class="domain-card">
-            <h2>Digital &amp; AI-Mediated Markets</h2>
-            <p>Digital Media · Platforms · Creator Economy</p>
+            <h2><a href="#domain-1">Creator Economy &amp; AI <span aria-hidden="true">↗</span></a></h2>
+            <p>Creators · Platforms · AI-mediated communication</p>
           </article>
           <article class="domain-card">
-            <h2>Maritime &amp; Port Markets</h2>
+            <h2><a href="#domain-2">Maritime &amp; Port Markets <span aria-hidden="true">↗</span></a></h2>
             <p>Shipping · Port Services · Logistics Platforms</p>
           </article>
           <article class="domain-card">
-            <h2>Place &amp; Destination Markets</h2>
+            <h2><a href="#domain-3">Place &amp; Destination Markets <span aria-hidden="true">↗</span></a></h2>
             <p>Cities · Tourism · Regional Branding</p>
           </article>
         </div>
       </section>
 
-      <section class="featured-section" aria-labelledby="selected-publications-title">
+      <section class="featured-section" aria-labelledby="selected-publications-title" data-optional-section="publications" hidden>
         <div class="section-inner featured-grid">
           <div>
-            <p class="section-kicker">From the publication record</p>
-            <h2 id="selected-publications-title">Selected Publications</h2>
+            <p class="section-kicker" data-site-field="sections.selectedPublications.kicker">From the publication record</p>
+            <h2 id="selected-publications-title" data-site-field="sections.selectedPublications.title">Selected Publications</h2>
           </div>
           <div>
             <div class="publication-list publication-list--selected" data-selected-publications>
-              <p class="empty-state">Five selected publications load from the verified publication record.</p>
+              <p class="empty-state" data-site-field="sections.selectedPublications.loadingMessage">Five selected publications load from the verified publication record.</p>
             </div>
-            <a class="text-link" href="#publications">View the full publication record <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#publications"><span data-site-field="sections.selectedPublications.fullRecordLinkLabel">View the full publication record</span> <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -101,9 +119,9 @@
       <section class="content-section section-anchor" id="research" aria-labelledby="research-title">
         <div class="section-inner">
           <header class="section-heading">
-            <p class="section-kicker">Research</p>
+            <p class="section-kicker" data-site-field="sections.research.kicker">Research</p>
             <div>
-              <h2 id="research-title">A research architecture for market influence.</h2>
+              <h2 id="research-title" data-site-field="sections.research.title">How influence takes shape.</h2>
               <p class="section-lead" data-site-field="researchIntroduction">The lab examines how market actors become salient and desirable, how influence is established, how responses take shape, and how those responses spread.</p>
             </div>
           </header>
@@ -128,22 +146,22 @@
           </div>
 
           <aside class="research-question" aria-labelledby="research-question-title">
-            <p class="section-kicker" id="research-question-title">Guiding question</p>
+            <p class="section-kicker" id="research-question-title" data-site-field="sections.research.questionKicker">Guiding question</p>
             <blockquote data-site-field="researchQuestion">How do AI and digital media reshape communication, influence, behavior, and market diffusion?</blockquote>
             <p data-site-field="aiScope">AI is studied as a market and communication context—not as an exercise in algorithm or technology development.</p>
           </aside>
 
           <div class="domain-detail-grid" data-domain-details>
-            <article class="domain-detail">
-              <h3>Digital &amp; AI-Mediated Markets</h3>
-              <p>Digital and AI-mediated environments are examined through marketing strategy and communication.</p>
+            <article class="domain-detail" id="domain-1">
+              <h3>Creator Economy &amp; AI</h3>
+              <p>Creators, platforms, and AI-mediated communication are examined through marketing strategy and strategic communication.</p>
               <ul>
-                <li>Digital Media</li>
-                <li>Platforms</li>
-                <li>Creator Economy</li>
+                <li>Creator influence</li>
+                <li>Digital platforms</li>
+                <li>AI-mediated communication</li>
               </ul>
             </article>
-            <article class="domain-detail">
+            <article class="domain-detail" id="domain-2">
               <h3>Maritime &amp; Port Markets</h3>
               <p>This research addresses marketing and communication—not vessel operations or logistics optimization.</p>
               <ul>
@@ -155,7 +173,7 @@
                 <li>Maritime service diffusion</li>
               </ul>
             </article>
-            <article class="domain-detail">
+            <article class="domain-detail" id="domain-3">
               <h3>Place &amp; Destination Markets</h3>
               <p>Place and destination research connects attractiveness, communication, behavior, and diffusion.</p>
               <ul>
@@ -172,28 +190,28 @@
         </div>
       </section>
 
-      <section class="content-section content-section--ruled section-anchor" id="publications" aria-labelledby="publications-title">
+      <section class="content-section content-section--ruled section-anchor" id="publications" aria-labelledby="publications-title" data-optional-section="publications" hidden>
         <div class="section-inner">
           <header class="section-heading">
-            <p class="section-kicker">Publications</p>
+            <p class="section-kicker" data-site-field="sections.publications.kicker">Publications</p>
             <div>
-              <h2 id="publications-title">Publication Record</h2>
-              <p class="section-lead">Verified work is shown newest first. Use the categories below to move through the record.</p>
+              <h2 id="publications-title" data-site-field="sections.publications.title">Publication Record</h2>
+              <p class="section-lead" data-site-field="sections.publications.introduction">Verified work is shown newest first. Use the categories below to move through the record.</p>
             </div>
           </header>
 
-          <div class="publication-toolbar" aria-label="Filter publications by category">
+          <div class="publication-toolbar" aria-label="Filter publications by category" data-site-aria-label="accessibility.publicationFilters">
             <div class="filter-buttons" data-publication-filters>
               <button type="button" data-publication-filter="All" aria-pressed="true">All</button>
               <button type="button" data-publication-filter="International" aria-pressed="false">International</button>
               <button type="button" data-publication-filter="KCI" aria-pressed="false">KCI</button>
               <button type="button" data-publication-filter="Working Papers" aria-pressed="false">Working Papers</button>
             </div>
-            <p class="publication-status" data-publication-status role="status" aria-live="polite">30 verified publications.</p>
+            <p class="publication-status" data-publication-status role="status" aria-live="polite"></p>
           </div>
 
           <div class="publication-list" data-publications-list>
-            <p class="empty-state">Publication records load from the verified CV data when JavaScript is available.</p>
+            <p class="empty-state" data-site-field="sections.publications.loadingMessage">Publication records load from the verified CV data when JavaScript is available.</p>
           </div>
           <noscript>
             <p class="noscript-note">Publication filtering requires JavaScript. The core research programme remains available above.</p>
@@ -201,13 +219,13 @@
         </div>
       </section>
 
-      <section class="content-section section-anchor" id="projects" aria-labelledby="projects-title">
+      <section class="content-section section-anchor" id="projects" aria-labelledby="projects-title" data-optional-section="projects" hidden>
         <div class="section-inner">
           <header class="section-heading">
-            <p class="section-kicker">Projects</p>
+            <p class="section-kicker" data-site-field="sections.projects.kicker">Projects</p>
             <div>
-              <h2 id="projects-title">Funded Research</h2>
-              <p class="section-lead">Verified externally funded research projects.</p>
+              <h2 id="projects-title" data-site-field="sections.projects.title">Funded Research</h2>
+              <p class="section-lead" data-site-field="sections.projects.introduction">Verified externally funded research projects.</p>
             </div>
           </header>
           <div class="record-list" data-projects-list>
@@ -232,7 +250,7 @@
       <section class="content-section content-section--surface section-anchor" id="about" aria-labelledby="about-title">
         <div class="section-inner">
           <header class="section-heading section-heading--about">
-            <p class="section-kicker">About</p>
+            <p class="section-kicker" data-site-field="sections.about.kicker">About</p>
             <div>
               <h2 id="about-title" data-site-field="professorName">HyunJin Lee</h2>
               <p class="academic-role"><span data-site-field="position">Assistant Professor</span> · <span data-site-field="department">Department of Business Administration</span> · <span data-site-field="university">Dongguk University WISE Campus</span></p>
@@ -242,8 +260,8 @@
           <div class="about-grid">
             <div class="profile-photo" data-profile-photo hidden></div>
             <div class="about-copy">
-              <p class="bio" data-site-field="aboutBio">I am a marketing scholar working at the intersection of marketing strategy and strategic communication. My research examines what makes people, messages, brands, technologies, cities, and places attractive and influential; how such influence shapes behavior; and how individual responses diffuse through markets. My empirical work focuses on digital and AI-mediated markets, maritime and port markets, and place and destination markets.</p>
-              <div class="profile-links" data-profile-links aria-label="Academic profiles and curriculum vitae">
+              <p class="bio" data-site-field="aboutBio">I am a marketing scholar working at the intersection of marketing strategy and strategic communication. My research examines what makes people, messages, brands, technologies, cities, and places attractive and influential; how such influence shapes behavior; and how individual responses diffuse through markets. My research spans the creator economy and AI, maritime and port markets, and place and destination markets.</p>
+              <div class="profile-links" data-profile-links aria-label="Academic profiles and curriculum vitae" data-site-aria-label="accessibility.profileLinks">
                 <a href="cv/cv.pdf">CV</a>
               </div>
             </div>
@@ -251,13 +269,13 @@
         </div>
       </section>
 
-      <section class="content-section section-anchor" id="teaching" aria-labelledby="teaching-title">
+      <section class="content-section section-anchor" id="teaching" aria-labelledby="teaching-title" data-optional-section="teaching" hidden>
         <div class="section-inner">
           <header class="section-heading">
-            <p class="section-kicker">Teaching</p>
+            <p class="section-kicker" data-site-field="sections.teaching.kicker">Teaching</p>
             <div>
-              <h2 id="teaching-title">Courses &amp; Learning</h2>
-              <p class="section-lead">Current courses at Dongguk University WISE Campus.</p>
+              <h2 id="teaching-title" data-site-field="sections.teaching.title">Courses &amp; Learning</h2>
+              <p class="section-lead" data-site-field="sections.teaching.introduction">Current courses at Dongguk University WISE Campus.</p>
             </div>
           </header>
           <div class="record-list" data-teaching-list>
@@ -280,11 +298,11 @@
       <section class="contact-section section-anchor" id="contact" aria-labelledby="contact-title">
         <div class="section-inner contact-grid">
           <div>
-            <p class="section-kicker">Contact</p>
-            <h2 id="contact-title">Start a conversation.</h2>
+            <p class="section-kicker" data-site-field="sections.contact.kicker">Contact</p>
+            <h2 id="contact-title" data-site-field="sections.contact.title">Start a conversation.</h2>
           </div>
           <div class="contact-copy">
-            <p>For research and academic inquiries, please get in touch by email.</p>
+            <p data-site-field="sections.contact.introduction">For research and academic inquiries, please get in touch by email.</p>
             <a class="contact-action" data-email-action href="mailto:j20260020@dongguk.ac.kr">j20260020@dongguk.ac.kr</a>
           </div>
         </div>
@@ -292,7 +310,7 @@
     </main>
 
     <footer class="site-footer">
-      <p><span aria-hidden="true">©</span> <span data-current-year>2026</span> <span data-site-field="labName">MARKET INFLUENCE LAB</span></p>
+      <p><span aria-hidden="true">©</span> <span data-current-year>2026</span> <span data-site-field="labName">Market Influence Lab</span></p>
       <p data-site-field="specializationText">Marketing Strategy · Strategic Communication</p>
     </footer>
   </body>
