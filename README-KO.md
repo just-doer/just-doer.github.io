@@ -13,24 +13,24 @@
 
 ## 이번 디자인과 화면 구성
 
-첫 화면에서 `Market Influence Lab`, 두 전공, 네 연구 관심사, 세 연구 분야를 바로 확인할 수 있습니다. 기본 색상은 딥 네이비와 청록색이며, 큰 제목과 선으로 연결된 연구 관심사가 중심입니다. 자세한 연구 설명은 밝은 배경으로 구분했습니다.
+2026년 9월 11일 디자인입니다. 첫 화면에서 `Market Influence Lab`, 두 전공, 네 연구 관심사, 세 연구 분야를 확인할 수 있습니다. 미드나이트 네이비에 샴페인 골드와 청록색을 더하고, 큰 제목과 독자 제작한 추상 이미지를 배치했습니다. 자세한 연구 설명은 밝은 배경으로 구분했습니다.
 
 - 전공: **Marketing Strategy**, **Strategic Communication**
 - 연구 관심사: **Attraction**, **Influence**, **Behavior**, **Diffusion**
-- 연구 분야: **Creator Economy & AI**, **Maritime & Port Markets**, **Place & Destination Markets**
+- 연구 분야: **Digital Media & Creator Economy**, **Place & Destination Markets**, **Maritime & Blue Economy Markets**
 - 현재 메뉴: **Home / Research / About / Contact**
 - 논문(선정 논문 포함), 프로젝트, 강의는 현재 화면에서 숨겼습니다. 기존 기록은 그대로 보관되어 있습니다.
 - CV는 About의 **CV** 링크에서 열립니다.
 
-첨부한 Velara 디자인은 어두운 배경, 큰 타이포그래피, 강조색의 참고로 사용했습니다. 사이트는 계속 GitHub에서 두 데이터 파일로 관리하는 정적 홈페이지입니다.
+[SceneAI](https://sceneai.art/)에서 확인한 어두운 배경, 큰 타이포그래피, 빛을 활용한 시각적 연출을 참고했습니다. 유료 템플릿 코드나 이미지를 복사하지 않았습니다. 사이트는 계속 GitHub에서 두 데이터 파일로 관리하는 정적 홈페이지입니다.
 
 ### 잔잔한 움직임과 고양이
 
-[Pawvie 참고 페이지](https://jiro.build/templates/non-profit/pet-daycare-landing-page-pawvie)의 부드러운 등장과 동물 이미지에서 아이디어를 얻어, 연구실의 기존 색상과 내용에 맞게 적용했습니다.
+첫 화면 추상 이미지는 영향력이 퍼지는 모습을 시각적으로 표현한 장식이며, 실제 연구 결과를 그린 도표가 아닙니다. 마우스 움직임과 스크롤에 반응하며 천천히 움직입니다. 터치 화면에서는 마우스 반응 없이도 완성된 화면을 보여줍니다.
 
 - 첫 화면 제목과 스크롤해 만나는 연구 영역이 살짝 떠오르며 나타납니다. 내용을 읽기 위해 애니메이션이 끝날 때까지 기다릴 필요는 없습니다.
-- 연구 관심사 옆 작은 점이 순서대로 은은하게 움직입니다. 세 연구 분야는 모두 같은 비중을 유지합니다.
-- 연구 관심사 위의 고양이는 잠든 듯 아주 작게 움직이는 **장식용 일러스트**입니다. 실제 반려묘 사진이나 연구실 구성원 소개가 아닙니다.
+- 연구 관심사 아래의 짧은 선이 순서대로 은은하게 움직입니다. 세 연구 분야는 모두 같은 비중을 유지합니다.
+- 고양이는 About 영역으로 옮겼습니다. 잠든 듯 아주 작게 움직이는 **장식용 일러스트**이며, 실제 반려묘 사진이나 연구실 구성원 소개가 아닙니다.
 - 링크와 버튼에 마우스를 올리면 작은 반응이 있습니다. 휴대전화에서는 마우스 없이도 모든 링크를 사용할 수 있습니다.
 - 상단 **Pause motion**으로 움직임을 끄고, **Resume motion**으로 다시 켭니다. 선택은 방문자의 브라우저에만 저장되며 외부로 전송되지 않습니다.
 - 기기의 ‘동작 줄이기’ 설정이 켜져 있으면 **Reduced motion**이 표시되고 자동 움직임은 실행되지 않습니다. 화면 밖이나 다른 탭에서는 반복 효과를 멈춥니다.
@@ -40,6 +40,9 @@
 | 원하는 변경 | 바꿀 항목 |
 | --- | --- |
 | 모든 방문자에게 움직임 끄기 | `motionEnabled: true` → `motionEnabled: false` |
+| 마우스에 반응하는 효과만 끄기 | `pointerMotion: true` → `pointerMotion: false` |
+| 첫 화면 추상 이미지 숨기기 | `heroArtwork` 안의 `show: true` → `show: false` |
+| 첫 화면 이미지 교체 | 그림을 `assets/images`에 올리고 `heroArtwork.src` 경로 변경 |
 | 고양이 숨기기 | `cat` 안의 `show: true` → `show: false` |
 | 고양이 그림 교체 | 새 그림을 `assets/images`에 올리고 `cat.src`의 파일 경로 변경 |
 | 동작 버튼 문구 변경 | `motionPauseLabel`, `motionResumeLabel`, `motionReducedLabel`의 따옴표 안 문구 |
@@ -79,7 +82,7 @@
 | 움직임·고양이 | `appearance` | `motionEnabled`, `cat.show`, `cat.src` |
 | 논문·프로젝트·강의 표시 여부 | `sectionVisibility` | `true` 또는 `false` |
 
-`researchDomains`는 적힌 순서대로 표시됩니다. **Creator Economy & AI → Maritime & Port Markets → Place & Destination Markets** 순서를 유지하면 Maritime 영역이 데스크톱 중앙에 놓입니다.
+`researchDomains`는 적힌 순서대로 표시됩니다. **Digital Media & Creator Economy → Place & Destination Markets → Maritime & Blue Economy Markets**가 최신 순서입니다. 이번 요청에 따라 Place 영역이 가운데이며, 이전 Maritime 중앙 배치는 더 이상 사용하지 않습니다. Blue Economy의 구체적인 신규 세부 주제는 추측하여 추가하지 않고 기존 검증된 주제를 유지했습니다.
 
 ### 색상 바꾸기 — CSS 수정 불필요
 
@@ -87,11 +90,13 @@
 
 | 입력할 값 | 색상 분위기 |
 | --- | --- |
-| `ocean` | 현재 기본값. 딥 네이비 + 청록색, 해양·시장·커뮤니케이션 연구에 맞춘 조합 |
+| `ocean` | 현재 기본값. 미드나이트 네이비 + 샴페인 골드, 청록색이 담긴 추상 이미지 |
 | `indigo` | 차콜 네이비 + 블루, 보다 디지털하고 차분한 조합 |
 | `graphite` | 흑연색 + 실버, 절제된 무채색 조합 |
 
 다른 색상, 글꼴, 배치 변경은 Codex에게 요청하세요. 방문자에게 색상 선택 버튼이 나타나는 것은 아니며, 여기서 선택한 조합이 홈페이지 전체에 적용됩니다.
+
+색상 프리셋은 배경과 글자·강조색에 적용됩니다. 이미지 자체의 골드·청록색은 바뀌지 않습니다. 완전히 무채색으로 만들고 싶다면 `heroArtwork.show`를 `false`로 바꾸거나 이미지를 교체하세요.
 
 ### 논문·프로젝트·강의 다시 보이게 하기
 
@@ -266,7 +271,7 @@ GitHub에서 CV를 교체할 때는 저장소의 `cv` 폴더를 열고 **Add fil
 
 - `Attraction`, `Influence`, `Behavior`, `Diffusion`의 이름과 의미를 임의로 바꾸지 마세요.
 - 세 연구 도메인은 항상 같은 비중으로 유지하세요.
-- 데스크톱에서 `Maritime & Port Markets`는 가운데에 두되, 더 중요한 영역처럼 강조하지 마세요.
+- 최신 순서대로 데스크톱 중앙에는 `Place & Destination Markets`를 두고, 세 영역 모두 같은 비중으로 표시하세요.
 - 프레임워크, 패키지 관리자, 외부 JavaScript, 서버, 데이터베이스 또는 CMS를 추가하지 마세요.
 - 사진이나 링크는 확인된 실제 자료만 사용하세요.
 - 학생 정보가 없을 때는 People 섹션을 만들지 마세요.
@@ -287,7 +292,7 @@ GitHub에서 CV를 교체할 때는 저장소의 `cv` 폴더를 열고 **Add fil
 - 메뉴를 누르면 같은 페이지의 올바른 영역으로 이동하는지
 - 휴대전화, 태블릿, 데스크톱에서 가로 스크롤이나 겹침이 없는지
 - 긴 이름, 소속, 논문 제목과 강의명이 자연스럽게 줄바꿈되는지
-- `Maritime & Port Markets`가 데스크톱에서 가운데에 있는지
+- `Place & Destination Markets`가 데스크톱에서 가운데에 있는지
 - 논문·프로젝트·강의를 숨겼을 때 메뉴에도 나타나지 않는지
 - 논문을 다시 표시했다면 최신순 정렬과 네 가지 필터가 작동하는지
 - 논문을 다시 표시했다면 **Selected Publications**에는 `selected: true`인 논문만 보이는지
@@ -306,7 +311,13 @@ GitHub에서 CV를 교체할 때는 저장소의 `cv` 폴더를 열고 **Add fil
 
 이번 디자인 변경을 기존 GitHub 홈페이지에 반영하려면 **변경된 파일을 먼저 GitHub에 업로드해야 합니다.** 이 컴퓨터에서 파일을 고친 것만으로 공개 사이트가 자동으로 바뀌지는 않습니다.
 
-디자인과 움직임을 반영할 때는 `index.html`, `assets/css/style.css`, `assets/js/site-data.js`, `assets/js/main.js`, `assets/images/lab-cat.webp`, `assets/images/README.md`, `README-KO.md`, `AGENTS.md`를 함께 올리세요. 이후 일반 내용 수정은 두 데이터 파일, CV 수정은 PDF 교체로 끝납니다.
+이번 디자인은 새 파일 `assets/css/editorial.css`와 `assets/images/influence-wave.webp`가 필요합니다. 빠뜨리지 않도록 배포 ZIP의 압축을 푼 뒤 **그 안의 파일과 폴더 전체를** 저장소 첫 화면(`index.html`, `assets`, `cv`가 보이는 곳)에 올리세요. 기존 파일을 먼저 삭제할 필요는 없습니다. ZIP 자체나 바깥 폴더를 올리면 반영되지 않습니다. 이후 일반 내용 수정은 두 데이터 파일, CV 수정은 PDF 교체로 끝납니다.
+
+### 업로드했는데 옛 화면이 보이면
+
+이번 배포의 `index.html`에는 CSS와 JavaScript 주소 뒤에 `?v=20260911-1`이 붙습니다. 새 HTML을 받은 브라우저가 오래 저장한 디자인 파일을 재사용하지 않도록 하는 버전 표기입니다. `index.html`도 반드시 같이 올려야 효과가 있습니다.
+
+배포 완료 후 [새 버전 확인 주소](https://just-doer.github.io/?v=20260911-1)를 열어 보세요. 그래도 옛 화면이면 시크릿 창으로 확인하거나 강력 새로고침을 하세요. GitHub Pages 반영 대기나 HTML 자체의 캐시까지 즉시 없애는 기능은 아닙니다. 다음 디자인 배포 때는 Codex에게 버전 숫자도 바꿔달라고 요청하세요. 평소 데이터 파일 편집 방법은 그대로이며, 새 내용이 보이지 않으면 강력 새로고침으로 확인할 수 있습니다.
 
 파일별로 올리기 어렵다면 저장소 최상위에서 **Add file → Upload files**를 누르고, 이 `homepage` 폴더 **안의** `index.html`, `assets` 폴더, `cv` 폴더, 안내 파일들을 원래 구조 그대로 끌어다 놓고 저장하세요. `homepage` 폴더 자체를 중첩해서 올리지 마세요. 업로드 방법은 위의 GitHub 공식 업로드 안내에서 확인할 수 있습니다.
 
@@ -322,7 +333,8 @@ GitHub에서 CV를 교체할 때는 저장소의 `cv` 폴더를 열고 **Add fil
 ## 파일 역할
 
 - `index.html`: 화면 구조와 JavaScript 비활성화 시 보이는 안전장치(직접 수정 불필요)
-- `assets/css/style.css`: 전체 디자인과 반응형 레이아웃(수정은 Codex에게 요청)
+- `assets/css/style.css`: 기본 레이아웃과 숨긴 섹션의 스타일(수정은 Codex에게 요청)
+- `assets/css/editorial.css`: 9월 11일 고급형 디자인과 반응형·움직임 스타일(수정은 Codex에게 요청)
 - `assets/js/site-data.js`: 이름, 소개, 연구 내용, 화면 문구, 색상 선택, 섹션 표시 여부, 보관된 프로젝트와 강의
 - `assets/js/publications.js`: 검증된 논문 목록
 - `assets/js/main.js`: 데이터 표시, 정렬, 필터, 안전한 링크와 움직임 처리

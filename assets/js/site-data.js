@@ -6,9 +6,12 @@
  * GitHub 편집 화면에서 위 항목 이름을 검색하면 바로 찾을 수 있습니다.
  */
 window.SITE_DATA = {
-  /* 색상: "ocean"(네이비·청록), "indigo"(차콜·블루), "graphite"(흑연·실버) */
+  /* 색상: "ocean"(네이비·샴페인 골드·청록), "indigo"(차콜·블루), "graphite"(흑연·실버) */
   appearance: {
     palette: "ocean",
+    /* 첫 화면 추상 이미지. 실제 연구 결과나 특정 장소를 나타내지 않는 장식입니다. */
+    heroArtwork: { show: true, src: "assets/images/influence-wave.webp" },
+    pointerMotion: true,
     /* 잔잔한 움직임: true = 켜기, false = 끄기. 방문자의 동작 줄이기 설정을 존중합니다. */
     motionEnabled: true,
     motionPauseLabel: "Pause motion",
@@ -183,23 +186,10 @@ window.SITE_DATA = {
   aiScope: "AI is studied as a market and communication context—not as an exercise in algorithm or technology development.",
   researchDomains: [
     {
-      name: "Creator Economy & AI",
-      summary: ["Creators", "Platforms", "AI-mediated communication"],
-      description: "Creators, platforms, and AI-mediated communication are examined through marketing strategy and strategic communication.",
+      name: "Digital Media & Creator Economy",
+      summary: ["Digital media", "Creators", "Platforms"],
+      description: "Digital media, creators, platforms, and AI-mediated communication are examined through marketing strategy and strategic communication.",
       topics: ["Creator influence", "Digital platforms", "AI-mediated communication"]
-    },
-    {
-      name: "Maritime & Port Markets",
-      summary: ["Shipping", "Port Services", "Logistics Platforms"],
-      description: "This research addresses marketing and communication—not vessel operations or logistics optimization.",
-      topics: [
-        "Maritime digital platforms",
-        "Port and service choice",
-        "B2B trust and reputation",
-        "Smart-port technology adoption",
-        "Port branding",
-        "Maritime service diffusion"
-      ]
     },
     {
       name: "Place & Destination Markets",
@@ -214,10 +204,23 @@ window.SITE_DATA = {
         "Public perception and acceptance",
         "Risk and issue communication"
       ]
+    },
+    {
+      name: "Maritime & Blue Economy Markets",
+      summary: ["Maritime markets", "Blue economy", "Port services"],
+      description: "Maritime and blue economy markets are examined through marketing and strategic communication—not vessel operations or logistics optimization.",
+      topics: [
+        "Maritime digital platforms",
+        "Port and service choice",
+        "B2B trust and reputation",
+        "Smart-port technology adoption",
+        "Port branding",
+        "Maritime service diffusion"
+      ]
     }
   ],
   /* About 소개문 */
-  aboutBio: "I am a marketing scholar working at the intersection of marketing strategy and strategic communication. My research examines what makes people, messages, brands, technologies, cities, and places attractive and influential; how such influence shapes behavior; and how individual responses diffuse through markets. My research spans the creator economy and AI, maritime and port markets, and place and destination markets.",
+  aboutBio: "I am a marketing scholar working at the intersection of marketing strategy and strategic communication. My research examines what makes people, messages, brands, technologies, cities, and places attractive and influential; how such influence shapes behavior; and how individual responses diffuse through markets. My research spans digital media and the creator economy, place and destination markets, and maritime and blue economy markets.",
 
   /* 연구 프로젝트 */
   projects: [

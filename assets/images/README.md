@@ -1,5 +1,13 @@
 # Image assets
 
+- `influence-wave.webp`: original 1536 × 1024 abstract hero artwork, built-in image generation on 2026-09-11, encoded as WebP. Decorative, not a factual diagram. Controlled by `appearance.heroArtwork` in `site-data.js`.
+
+## Influence-wave prompt
+
+Use case: stylized-concept. Standalone editorial hero background for academic Market Influence Lab (marketing strategy and strategic communication). Exactly one sophisticated abstract sculptural wave/ribbon forming an open elliptical vortex, symbolic of attraction and influence spreading outward. Dark midnight almost-black #080e14 backdrop; edges fade naturally into the same background. Translucent smoky glass and brushed champagne metal strands, wide flowing curves, restrained icy teal rim light. Premium cinematic museum-quality 3D object lighting and subtle materials. Landscape 3:2, 1536x1024; sculpture in right two thirds and near-black negative space at left. No words, numbers, logo, UI, watermark, planet, AI brain, circuits, gaming or neon. Original artwork, not a website mockup. Tool: built-in image generation, one request.
+
+## Existing assets
+
 - `og-card.png`: social-share preview for the site.
 - `favicon.svg`: browser-tab icon for the site.
 - `lab-cat.webp`: original decorative sleeping-cat illustration, generated with the built-in image generation tool (2026-09-09), then resized/encoded to 600 × 400 WebP with alpha. Not a factual photograph or a lab member. Visibility/path: `appearance.cat` in `assets/js/site-data.js`.

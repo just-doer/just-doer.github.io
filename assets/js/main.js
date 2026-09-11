@@ -406,6 +406,7 @@
     function updateMotion() {
       var state = !enabled ? "off" : preference.matches ? "reduced" : paused ? "paused" : "running";
       root.setAttribute("data-motion", state);
+      window.dispatchEvent(new Event("mil-motion-change"));
       stopReveals();
       if (state === "running") { startReveals(); }
       if (!button || !label) { return; }
@@ -432,12 +433,33 @@
           root.setAttribute("data-hero-in-view", String(entries[0].isIntersecting));
         }).observe(hero);
       }
+      var cat = document.querySelector("[data-lab-cat]");
+      if (cat) {
+        new IntersectionObserver(function (entries) {
+          root.setAttribute("data-cat-in-view", String(entries[0].isIntersecting));
+        }).observe(cat);
+      }
     }
     document.addEventListener("visibilitychange", function () {
       root.setAttribute("data-page-active", String(!document.hidden));
     });
     root.setAttribute("data-page-active", String(!document.hidden));
     updateMotion();
+  }
+
+  function renderHeroArtwork() {
+    var holder = document.querySelector("[data-hero-art]");
+    var art = data.appearance && data.appearance.heroArtwork;
+    if (!holder || !art || art.show !== true || !isUsableRelativePath(art.src)) { return; }
+    var image = makeElement("img");
+    image.alt = "";
+    image.width = 1536;
+    image.height = 1024;
+    image.decoding = "async";
+    image.addEventListener("error", function () { holder.hidden = true; holder.replaceChildren(); });
+    image.src = art.src;
+    holder.appendChild(image);
+    holder.hidden = false;
   }
 
   function keepHeaderAccessible() {
@@ -453,6 +475,38 @@
     if ("ResizeObserver" in window) { new ResizeObserver(updateOffset).observe(header); }
     window.addEventListener("resize", updateOffset);
     updateOffset();
+  }
+
+  function initializeHeroResponse() {
+    var hero = document.querySelector(".hero");
+    var art = document.querySelector("[data-hero-art]");
+    if (!hero || !art || art.hidden) { return; }
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var pointerX = 0;
+    var pointerY = 0;
+    var frame = 0;
+    function update() {
+      frame = 0;
+      var active = document.documentElement.getAttribute("data-motion") === "running" && !document.hidden;
+      var bounds = hero.getBoundingClientRect();
+      var visible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      var scrollShift = active && visible ? Math.min(24, Math.max(0, -bounds.top) * .045) : 0;
+      art.style.setProperty("--art-x", active && visible ? pointerX + "px" : "0px");
+      art.style.setProperty("--art-y", active && visible ? (pointerY + scrollShift) + "px" : "0px");
+    }
+    function schedule() { if (!frame) { frame = window.requestAnimationFrame(update); } }
+    hero.addEventListener("pointermove", function (event) {
+      if (!finePointer.matches || !data.appearance || data.appearance.pointerMotion !== true) { return; }
+      var bounds = hero.getBoundingClientRect();
+      pointerX = (event.clientX - bounds.left - bounds.width / 2) / bounds.width * 24;
+      pointerY = (event.clientY - bounds.top - bounds.height / 2) / bounds.height * 16;
+      schedule();
+    });
+    hero.addEventListener("pointerleave", function () { pointerX = 0; pointerY = 0; schedule(); });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("mil-motion-change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
   }
 
   function renderEmail() {
@@ -696,6 +750,7 @@
   renderProfileLinks();
   renderProfilePhoto();
   renderLabCat();
+  renderHeroArtwork();
   renderEmail();
   renderRecords("[data-projects-list]", data.projects, data.projectsEmptyMessage, "project");
   renderRecords("[data-teaching-list]", data.teaching, data.teachingEmptyMessage, "teaching");
@@ -705,5 +760,6 @@
   bindPublicationFilters();
   bindNavigationState();
   initializeMotion();
+  initializeHeroResponse();
   keepHeaderAccessible();
 })();
